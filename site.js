@@ -89,12 +89,24 @@ if (strip) {
     controls.querySelector('[data-step="1"]').disabled = current === slides.length - 1;
   };
   controls.hidden = false;
+  let target = null;
+  function advance(step) {
+    target = Math.max(0, Math.min(slides.length - 1, (target ?? index()) + step));
+    const left = strip.scrollLeft + slides[target].getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollTo({left, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
   controls.addEventListener('click', event => {
-    const step = event.target.closest('[data-step]');
-    if (!step) return;
-    const slide = slides[index() + Number(step.dataset.step)];
-    if (slide) strip.scrollBy({left:slide.getBoundingClientRect().left - strip.getBoundingClientRect().left, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    const button = event.target.closest('[data-step]');
+    if (button) advance(Number(button.dataset.step));
   });
+  strip.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    advance(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  strip.addEventListener('pointerdown', () => { target = null; });
+  strip.addEventListener('wheel', () => { target = null; }, {passive:true});
+  strip.addEventListener('scrollend', () => { if (index() === target) target = null; });
   strip.addEventListener('scroll', refresh, { passive:true });
   window.addEventListener('resize', refresh);
   refresh();
