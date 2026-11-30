@@ -448,3 +448,21 @@ summary::-webkit-details-marker { display:inline; }
 .hero-caption { top:82px; right:20px; }
 }
 @media(max-height:550px) { .hero { min-height:690px; } }
+
+/* Persistent navigation and touch-friendly gallery */
+.site-header { position:fixed; top:0; left:0; width:100%; z-index:50; }
+.header-inner { box-shadow:0 6px 28px #091a2820; }
+.filmstrip { overflow-anchor:none; }
+.gallery-link,.filmstrip img { user-select:none; -webkit-user-select:none; -webkit-user-drag:none; -webkit-tap-highlight-color:transparent; }
+.gallery-link:focus { outline:none; }
+.gallery-link:focus-visible { outline:3px solid #ffb073; outline-offset:-4px; }
+.gallery-dialog { padding:52px 12px 12px; }
+.gallery-close { position:absolute; top:8px; right:10px; width:38px; height:38px; padding:8px; display:grid; place-items:center; border-radius:50%; z-index:1; }
+body:has(.gallery-dialog[open]) { overflow:hidden; }
+.hero picture { position:absolute; inset:-5% 0; z-index:-1; }
+.hero-image,.page-heating .hero-image { height:100%; }
+@media(max-width:760px) {
+ .js .menu-toggle { width:38px; height:38px; padding:8px; }
+ .js .menu-open .main-nav { max-height:calc(100svh - 90px); overflow-y:auto; }
+ .gallery-dialog { width:calc(100% - 20px); }
+}

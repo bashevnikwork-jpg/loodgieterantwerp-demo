@@ -58,16 +58,20 @@ const gallery = document.querySelector('.gallery');
 if (gallery) {
   const dialog = gallery.querySelector('.gallery-dialog');
   const enlarged = dialog.querySelector('img');
+  let photoLink;
   const caption = dialog.querySelector('figcaption');
   gallery.addEventListener('click', (event) => {
     const link = event.target.closest('.gallery-link');
     if (!link || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    photoLink = link;
     enlarged.src = link.href;
     enlarged.alt = link.querySelector('img').alt;
     caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
     dialog.showModal();
+    dialog.querySelector('.gallery-close').focus({preventScroll:true});
   });
+  dialog.addEventListener('close', () => { if (photoLink) photoLink.focus({preventScroll:true}); });
   dialog.querySelector('.gallery-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
@@ -88,6 +92,7 @@ if (strip) {
     controls.querySelector('[data-step="-1"]').disabled = current === 0;
     controls.querySelector('[data-step="1"]').disabled = current === slides.length - 1;
   };
+  strip.scrollLeft = 0;
   controls.hidden = false;
   let target = null;
   function advance(step) {
@@ -112,3 +117,21 @@ if (strip) {
   refresh();
 }
 
+
+
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  const motion = gsap.matchMedia();
+  motion.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('.hero-content > *', {y:20, opacity:0, duration:.8, stagger:.1, ease:'power2.out', clearProps:'opacity,transform'});
+    gsap.from('.hero .benefit', {y:16, opacity:0, duration:.7, stagger:.09, delay:.35, clearProps:'opacity,transform'});
+    gsap.to('.hero picture', {yPercent:7, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.7}});
+    gsap.utils.toArray('.services .section-head, .process-copy, .notes, .aftercare, .planning > div, .finishes > div').forEach(element => {
+      gsap.from(element, {y:25, opacity:0, duration:.7, ease:'power2.out', clearProps:'opacity,transform', scrollTrigger:{trigger:element, start:'top 94%', once:true}});
+    });
+    gsap.utils.toArray('.planning img, .finishes img').forEach(element => {
+      gsap.fromTo(element,{y:12},{y:-12,ease:'none',scrollTrigger:{trigger:element,start:'top bottom',end:'bottom top',scrub:1}});
+    });
+  });
+  window.addEventListener('load', () => ScrollTrigger.refresh(), {once:true});
+}
