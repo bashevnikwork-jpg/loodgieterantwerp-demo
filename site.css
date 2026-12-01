@@ -541,3 +541,42 @@ body:has(.gallery-dialog[open]) { overflow:hidden; }
  .finishes > div { grid-column:auto; grid-row:auto; }
  .services .card-link { grid-template-columns:104px minmax(0,1fr); }
 }
+
+/* Work presented as a light photographic sequence */
+.gallery { background:var(--paper); color:var(--ink); border-block:1px solid var(--line); }
+.gallery .section-intro { color:var(--muted); max-width:36ch; }
+.gallery .section-head { margin-bottom:28px; }
+.filmstrip { gap:18px; }
+.filmstrip figure { flex-basis:calc((100% - 54px)/4); }
+.filmstrip .gallery-link { overflow:hidden; border-radius:4px; background:transparent; }
+.filmstrip img { display:block; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:0; background:transparent; }
+.filmstrip figcaption { color:var(--muted); font-size:14px; line-height:1.4; padding-top:12px; }
+.film-controls button { background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:0 2px 12px #12253418; }
+.film-controls output { color:var(--muted); }
+.process { max-width:1220px; grid-template-columns:minmax(240px,310px) minmax(0,1fr); gap:clamp(32px,6vw,90px); padding-block:56px; }
+.process-media video { border-radius:4px; background:transparent; }
+.process-copy { max-width:64ch; }
+.finishes,.planning { max-width:1220px; grid-template-columns:minmax(0,1fr) minmax(200px,350px); gap:clamp(32px,6vw,90px); }
+.finishes img,.planning img { aspect-ratio:3/4; border-radius:4px; object-position:center; }
+.services .card-image { aspect-ratio:3/4; border-radius:4px; }
+.hero-image { object-position:center 52%; }
+.page-heating .hero-image { object-position:center 60%; }
+@media(max-width:1000px) { .filmstrip figure { flex-basis:calc((100% - 18px)/2); } }
+@media(max-width:760px) {
+ .process { grid-template-columns:minmax(180px,35%) minmax(0,1fr); gap:24px; }
+ .process-copy h2 { font-size:30px; }
+ .process-copy > p { font-size:15px; }
+ .finishes,.planning { grid-template-columns:1fr 180px; gap:24px; }
+ .services .card-image { aspect-ratio:3/4; }
+}
+@media(max-width:560px) {
+ .gallery { padding-block:32px; }
+ .carousel { max-width:none; }
+ .filmstrip figure { flex-basis:100%; }
+ .filmstrip img { aspect-ratio:3/4; }
+ .process { grid-template-columns:1fr; padding-block:36px; }
+ .process-copy { grid-row:1; }
+ .process-media { max-width:320px; }
+ .finishes,.planning { grid-template-columns:1fr; gap:20px; }
+ .finishes img,.planning img { aspect-ratio:4/3; object-position:center 65%; }
+}
