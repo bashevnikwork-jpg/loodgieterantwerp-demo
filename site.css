@@ -484,3 +484,6 @@ body:has(.gallery-dialog[open]) { overflow:hidden; }
  .header-inner { gap:2px; }
  .process-media video { max-height:500px; }
 }
+@media(max-width:390px) {
+ .header-actions .contact-link:disabled { display:none; }
+}
