@@ -82,21 +82,23 @@ const strip = document.querySelector('.filmstrip');
 if (strip) {
   const controls = document.querySelector('.film-controls');
   const slides = [...strip.querySelectorAll('figure')];
+  const lastStart = () => Math.max(0, slides.length - Math.round(strip.clientWidth / (slides[1].offsetLeft - slides[0].offsetLeft)));
   const index = () => slides.reduce((best, slide, i) => {
     const left = strip.getBoundingClientRect().left;
     return Math.abs(slide.getBoundingClientRect().left - left) < Math.abs(slides[best].getBoundingClientRect().left - left) ? i : best;
   }, 0);
   const refresh = () => {
     const current = index();
+    controls.hidden = lastStart() === 0;
     controls.querySelector('output').textContent = (current + 1) + ' / ' + slides.length;
     controls.querySelector('[data-step="-1"]').disabled = current === 0;
-    controls.querySelector('[data-step="1"]').disabled = current === slides.length - 1;
+    controls.querySelector('[data-step="1"]').disabled = current >= lastStart();
   };
   strip.scrollLeft = 0;
   controls.hidden = false;
   let target = null;
   function advance(step) {
-    target = Math.max(0, Math.min(slides.length - 1, (target ?? index()) + step));
+    target = Math.max(0, Math.min(lastStart(), (target ?? index()) + step));
     const left = strip.scrollLeft + slides[target].getBoundingClientRect().left - strip.getBoundingClientRect().left;
     strip.scrollTo({left, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
