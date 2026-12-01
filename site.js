@@ -128,7 +128,7 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.from('.hero-content > *', {y:20, opacity:0, duration:.8, stagger:.1, ease:'power2.out', clearProps:'opacity,transform'});
     gsap.from('.hero .benefit', {y:16, opacity:0, duration:.7, stagger:.09, delay:.35, clearProps:'opacity,transform'});
     gsap.to('.hero picture', {yPercent:7, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.7}});
-    gsap.utils.toArray('.services .section-head, .process-copy, .notes, .aftercare, .planning > div, .finishes > div').forEach(element => {
+    gsap.utils.toArray('.services .section-head, .process-heading, .route-step, .notes, .aftercare, .planning > div, .finishes > div').forEach(element => {
       gsap.from(element, {y:25, opacity:0, duration:.7, ease:'power2.out', clearProps:'opacity,transform', scrollTrigger:{trigger:element, start:'top 94%', once:true}});
     });
     gsap.utils.toArray('.planning img, .finishes img').forEach(element => {
