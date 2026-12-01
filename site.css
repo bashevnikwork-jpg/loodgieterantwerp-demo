@@ -764,3 +764,12 @@ body:has(.gallery-dialog[open]) { overflow:hidden; }
  .contact { margin-block:36px; }
 }
 .aftercare > .aftercare-heading { display:block; margin:0; }
+
+/* Live wordmark with the selected LA symbol */
+.brand { gap:.2em; font-size:24px; line-height:1; }
+.logo-symbol { display:block; width:2.15em; height:1.28em; overflow:hidden; flex-shrink:0; }
+.brand .logo-symbol img { display:block; width:9.9em; height:auto; max-width:none; }
+.logo-wordmark { font-weight:800; letter-spacing:-.065em; white-space:nowrap; }
+.footer-brand .brand { font-size:20px; }
+@media(max-width:1279px){.header-inner .brand {font-size:20px;}}
+@media(max-width:760px){.header-inner .brand {font-size:13px;} .footer-brand .brand {font-size:15px;}}
