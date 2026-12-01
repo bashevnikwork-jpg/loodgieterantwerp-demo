@@ -777,3 +777,9 @@ body:has(.gallery-dialog[open]) { overflow:hidden; }
 /* Complete generated wordmark, transparent canvas clipped in layout */
 .logo-raster { position:relative; display:block; width:10.8em; height:1.45em; overflow:hidden; }
 .brand .logo-raster img { position:absolute; width:104%; max-width:none; height:auto; left:-2.5%; top:50%; transform:translateY(-50%); }
+@media(max-width:350px){
+ .header-inner .brand { font-size:11px; }
+ .header-inner > .social-links a { width:24px; }
+ .header-inner .contact-link { min-width:26px; width:26px; }
+ .header-actions { gap:2px; }
+}
